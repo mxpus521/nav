@@ -20,7 +20,7 @@
     --accent-ink: #101504;
     --accent-soft: rgba(214, 255, 94, 0.14);
 
-    --rail-bg: rgba(10, 11, 9, 0.62);
+    --rail-bg: rgba(14, 16, 12, 0.72);
     --aurora-1: rgba(214, 255, 94, 0.1);
     --aurora-2: rgba(94, 255, 206, 0.06);
     --aurora-3: rgba(255, 255, 255, 0.05);
@@ -54,7 +54,7 @@ html[data-theme="light"] {
     --accent-ink: #f8ffe8;
     --accent-soft: rgba(76, 106, 0, 0.12);
 
-    --rail-bg: rgba(233, 229, 217, 0.78);
+    --rail-bg: rgba(228, 224, 210, 0.82);
     --aurora-1: rgba(190, 230, 70, 0.2);
     --aurora-2: rgba(60, 200, 160, 0.1);
     --aurora-3: rgba(255, 220, 170, 0.32);
@@ -320,10 +320,26 @@ html[data-theme="light"] .icon-moon {
     display: block;
 }
 
+.rail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+}
+
+.rail-label {
+    padding-left: 14px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--faint);
+}
+
 .rail-nav {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
@@ -335,34 +351,37 @@ html[data-theme="light"] .icon-moon {
 }
 
 .nav-item {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 9px 12px;
-    border-radius: 11px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 10px;
     color: var(--muted);
-    font-size: 0.86rem;
+    font-size: 0.87rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease);
+    transition: color 0.2s ease, background-color 0.2s ease, padding-left 0.25s var(--ease);
 }
 
 .nav-item::before {
     content: "";
-    flex: none;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.3;
-    transition: background-color 0.25s ease, opacity 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: height 0.28s var(--ease), opacity 0.2s ease;
 }
 
 .nav-item:hover {
     color: var(--text);
     background: var(--surface);
-    transform: translateX(2px);
+    padding-left: 18px;
 }
 
 .nav-item.is-active {
@@ -371,10 +390,8 @@ html[data-theme="light"] .icon-moon {
 }
 
 .nav-item.is-active::before {
-    background: var(--accent);
+    height: 16px;
     opacity: 1;
-    transform: scale(1.35);
-    box-shadow: 0 0 10px var(--accent);
 }
 
 /* --- Content ------------------------------------------------------------- */
@@ -622,6 +639,14 @@ html[data-theme="light"] .icon-moon {
         padding-inline: 0;
     }
 
+    .rail-section {
+        display: contents;
+    }
+
+    .rail-label {
+        display: none;
+    }
+
     .rail-nav {
         order: 3;
         flex: 0 0 auto;
@@ -640,8 +665,12 @@ html[data-theme="light"] .icon-moon {
         border-radius: 999px;
     }
 
+    .nav-item::before {
+        display: none;
+    }
+
     .nav-item:hover {
-        transform: none;
+        padding-left: 11px;
     }
 
     .content-inner {
