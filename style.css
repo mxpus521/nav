@@ -248,12 +248,12 @@ a {
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
-    background: var(--brand-bg);
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(150deg, #e9ff9a 0%, #d6ff5e 45%, #b9e838 100%);
     color: var(--brand-ink);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset, 0 10px 24px -14px var(--accent);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 0 0 1px rgba(0, 0, 0, 0.06) inset, 0 12px 26px -16px rgba(160, 210, 20, 0.9);
     transition: transform 0.4s var(--ease);
 }
 
@@ -274,9 +274,24 @@ a {
 }
 
 .brand-name {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.brand-dot {
+    color: var(--accent);
+}
+
+.brand-sub {
+    margin-top: 3px;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--faint);
 }
 
 .theme-toggle {
