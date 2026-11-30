@@ -212,6 +212,56 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
     };
 
+    // --- ICONS ---
+    const svgIcon = (body) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+
+    const ICONS = {
+        sparkles: svgIcon('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9Z"></path><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"></path>'),
+        cloud: svgIcon('<path d="M7.2 18.5h9.6a4 4 0 0 0 .5-7.96A6 6 0 0 0 5.9 11.6a3.5 3.5 0 0 0 1.3 6.9Z"></path>'),
+        share: svgIcon('<circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"></path>'),
+        wrench: svgIcon('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"></path>'),
+        newspaper: svgIcon('<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"></path><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"></path><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"></path>'),
+        database: svgIcon('<ellipse cx="12" cy="6" rx="7" ry="2.6"></ellipse><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"></path><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"></path>'),
+        mail: svgIcon('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M4 7.5l8 5.5 8-5.5"></path>'),
+        globe: svgIcon('<circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"></path>'),
+        play: svgIcon('<circle cx="12" cy="12" r="8.5"></circle><path d="M10.2 8.8l5 3.2-5 3.2z"></path>'),
+        download: svgIcon('<path d="M12 4v10"></path><path d="M8 10.5l4 4 4-4"></path><path d="M5 17.5v1a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-1"></path>'),
+        book: svgIcon('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path>'),
+        file: svgIcon('<path d="M6 3.5h7L17.5 8v12.5H6z"></path><path d="M13 3.5V8h4.5"></path><path d="M9 12h6M9 15.5h6"></path>'),
+        image: svgIcon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4.5 17.5l5-5 4 4 3-3 3 3"></path>'),
+        server: svgIcon('<rect x="3.5" y="4.5" width="17" height="6" rx="1.8"></rect><rect x="3.5" y="13.5" width="17" height="6" rx="1.8"></rect><path d="M7 7.5h.01M7 16.5h.01"></path>'),
+        shield: svgIcon('<path d="M12 3.5l7 2.5v5.5c0 4-2.9 7.4-7 9-4.1-1.6-7-5-7-9V6l7-2.5z"></path><path d="M9 12l2 2 4-4"></path>'),
+    };
+
+    const CATEGORY_ICONS = {
+        'Ai搜索': 'sparkles',
+        '托管社交': 'share',
+        '实用工具': 'wrench',
+        '科技资讯': 'newspaper',
+        '云存储': 'database',
+        '电子邮箱': 'mail',
+    };
+
+    const ICON_RULES = [
+        [/mail|邮箱|smtp/, 'mail'],
+        [/图床|图片|照片|image|photo|pic|logo|icon/, 'image'],
+        [/视频|电影|剧|tube|video|stream|tv\b|播放|影视/, 'play'],
+        [/下载|download|savefrom|y2mate/, 'download'],
+        [/书|library|book|阅读|小说/, 'book'],
+        [/粘贴板|paste|bin\b|pdf|文档|markdown|笔记/, 'file'],
+        [/dns|域名|nameserver|nic\.|\bip\b|ipcheck|解析/, 'server'],
+        [/云|cloud|存储|storage|drive|onedrive|dropbox|mega/, 'cloud'],
+        [/主机|服务器|server|hosting|托管|部署|deploy/, 'server'],
+        [/代理|proxy|vpn|隐私|盾/, 'shield'],
+        [/ai|gpt|chat|模型|model|llm|智能/, 'sparkles'],
+    ];
+
+    const iconFor = (link, category) => {
+        const haystack = `${link.name} ${link.url}`.toLowerCase();
+        const rule = ICON_RULES.find(([pattern]) => pattern.test(haystack));
+        return ICONS[rule ? rule[1] : (CATEGORY_ICONS[category] || 'globe')];
+    };
+
     // --- ELEMENTS ---
     const root = document.documentElement;
     const nav = document.getElementById('category-nav');
@@ -228,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const createCard = (link) => {
+    const createCard = (link, category) => {
         const host = getHost(link.url);
 
         const item = document.createElement('li');
@@ -246,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const fallback = document.createElement('span');
         fallback.className = 'card-fallback';
-        fallback.textContent = link.name.trim().charAt(0).toUpperCase();
+        fallback.innerHTML = iconFor(link, category);
 
         const favicon = document.createElement('img');
         favicon.className = 'card-favicon';
@@ -304,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const list = document.createElement('ul');
         list.className = 'link-list';
-        links.forEach((link) => list.append(createCard(link)));
+        links.forEach((link) => list.append(createCard(link, category)));
 
         group.append(head, list);
         linksContainer.append(group);

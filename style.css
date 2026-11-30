@@ -527,10 +527,15 @@ html[data-theme="light"] .icon-moon {
 
 .card-fallback {
     position: absolute;
-    font-size: 0.85rem;
-    font-weight: 600;
+    display: grid;
+    place-items: center;
     color: var(--muted);
-    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.card-fallback svg {
+    width: 18px;
+    height: 18px;
 }
 
 .card-favicon {
