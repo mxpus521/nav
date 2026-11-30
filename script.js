@@ -300,7 +300,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const favicon = document.createElement('img');
         favicon.className = 'card-favicon';
-        favicon.src = `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`;
         favicon.alt = '';
         favicon.width = 20;
         favicon.height = 20;
@@ -308,6 +307,13 @@ document.addEventListener('DOMContentLoaded', () => {
         favicon.decoding = 'async';
         favicon.referrerPolicy = 'no-referrer';
         favicon.addEventListener('error', () => favicon.classList.add('is-hidden'), { once: true });
+        favicon.addEventListener('load', () => {
+            // Google answers missing favicons with a 16px placeholder, not an error.
+            if (favicon.naturalWidth <= 16 || favicon.naturalHeight <= 16) {
+                favicon.classList.add('is-hidden');
+            }
+        });
+        favicon.src = `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`;
 
         icon.append(fallback, favicon);
 
