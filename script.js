@@ -74,8 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const yearEl = document.getElementById('year');
 
-    const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>';
-
     const getHost = (url) => {
         try {
             return new URL(url).hostname.replace(/^www\./, '');
@@ -130,11 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         body.append(name, domain);
 
-        const arrow = document.createElement('span');
-        arrow.className = 'card-arrow';
-        arrow.innerHTML = ARROW_SVG;
-
-        anchor.append(icon, body, arrow);
+        anchor.append(icon, body);
         item.append(anchor);
         return item;
     };

@@ -41,29 +41,29 @@
 html[data-theme="light"] {
     color-scheme: light;
 
-    --bg: #f4f4ee;
-    --surface: rgba(255, 255, 255, 0.7);
-    --surface-2: #ffffff;
-    --border: rgba(24, 28, 16, 0.1);
-    --border-strong: rgba(24, 28, 16, 0.24);
-    --text: #14170e;
-    --muted: #5b6054;
-    --faint: #83887a;
+    --bg: #e9e5d9;
+    --surface: rgba(255, 252, 244, 0.5);
+    --surface-2: #f1ecdf;
+    --border: rgba(40, 36, 22, 0.11);
+    --border-strong: rgba(40, 36, 22, 0.26);
+    --text: #191c11;
+    --muted: #5b6052;
+    --faint: #818777;
 
     --accent: #4c6a00;
     --accent-ink: #f8ffe8;
     --accent-soft: rgba(76, 106, 0, 0.12);
 
-    --rail-bg: rgba(244, 244, 238, 0.72);
+    --rail-bg: rgba(233, 229, 217, 0.78);
     --aurora-1: rgba(190, 230, 70, 0.2);
     --aurora-2: rgba(60, 200, 160, 0.1);
     --aurora-3: rgba(255, 220, 170, 0.32);
 
-    --card-from: #ffffff;
-    --card-to: #fbfbf4;
+    --card-from: #f7f3e7;
+    --card-to: #efebde;
     --card-border-hover: rgba(76, 106, 0, 0.3);
-    --sheen: rgba(255, 255, 255, 0.85);
-    --shadow-hover: 0 20px 40px -28px rgba(40, 50, 15, 0.45);
+    --sheen: rgba(255, 255, 255, 0.5);
+    --shadow-hover: 0 20px 40px -28px rgba(50, 45, 25, 0.4);
     --noise-opacity: 0.035;
 }
 
@@ -555,28 +555,6 @@ html[data-theme="light"] .icon-moon {
     color: var(--faint);
 }
 
-.card-arrow {
-    flex: none;
-    display: grid;
-    place-items: center;
-    color: var(--faint);
-    opacity: 0;
-    transform: translate(-4px, 4px);
-    transition: opacity 0.25s ease, transform 0.3s var(--ease), color 0.25s ease;
-}
-
-.card-arrow svg {
-    width: 15px;
-    height: 15px;
-}
-
-.link-card:hover .card-arrow,
-.link-card:focus-visible .card-arrow {
-    color: var(--accent);
-    opacity: 1;
-    transform: translate(0, 0);
-}
-
 /* Footer */
 
 .content-foot {
@@ -714,10 +692,6 @@ html[data-theme="light"] .icon-moon {
         font-size: 0.86rem;
     }
 
-    .card-arrow {
-        display: none;
-    }
-
     .section-head {
         gap: 12px;
     }
@@ -728,10 +702,6 @@ html[data-theme="light"] .icon-moon {
 }
 
 @media (hover: none) {
-    .card-arrow {
-        display: none;
-    }
-
     .link-card:hover {
         transform: none;
         box-shadow: none;
